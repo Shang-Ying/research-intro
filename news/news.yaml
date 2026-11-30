@@ -223,6 +223,11 @@
 - ym: 2024-02
   cat: award
   title: 獲頒|國科會 112 年度|博士後學術研究獎
+  photos:
+  - s: 2024-02_nstc_award_1.jpg
+    w: 1359
+    h: 1800
+    c: 獎狀
 
 - ym: 2024-02
   cat: talk
