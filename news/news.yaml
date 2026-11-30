@@ -208,8 +208,8 @@
     h: 758
     c: 研究組|餐敘
   - s: 2024-07_stanford_2.jpg
-    w: 1130
-    h: 425
+    w: 1272
+    h: 1800
     c: 系館|博士後|名牌
   - s: 2024-07_stanford_6.jpg
     w: 1800
@@ -218,7 +218,7 @@
   - s: 2024-07_stanford_8.jpg
     w: 1350
     h: 1800
-    c: Main Quad 迴廊
+    c: Main Quad
 
 - ym: 2024-02
   cat: award
