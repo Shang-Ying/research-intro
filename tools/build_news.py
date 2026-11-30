@@ -120,7 +120,9 @@ def render_photos(photos, title):
         if extra and i == len(vis) - 1:
             more = f'<span class="more" aria-hidden="true">+{extra}</span>'
             label += f"（共 {len(ps)} 張）"
-        out.append(f'<button class="pt" type="button" data-i="{i}" style="--ar:{ar:.4f}" '
+        # --arc: aspect for the large lead tile in 4-up items; wide panoramas (up to 2.4:1) show whole
+        arc = f";--arc:{min(max(ar, 16 / 9), 2.4):.4f}" if i == 0 else ""
+        out.append(f'<button class="pt" type="button" data-i="{i}" style="--ar:{ar:.4f}{arc}" '
                    f'aria-label="{html.escape(label, quote=True)}">{img}{more}</button>')
     out.append("</div>")
     caps = [p["_c"] for p in vis if p["_c"]]

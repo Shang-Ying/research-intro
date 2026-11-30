@@ -40,8 +40,8 @@
   - kv: [地點：, 海工|教學大樓 2F 演講廳]
   photos:
   - s: 2026-10_ncku_hoe_talk_1.jpg
-    w: 780
-    h: 550
+    w: 950
+    h: 570
     full: 2026-10_ncku_hoe_talk_1_full.jpg
 
 - ym: 2026-10
@@ -98,7 +98,7 @@
   photos:
   - s: 2026-09_mmij_2.jpg
     w: 1336
-    h: 752
+    h: 582
     c: 交流|合影
   - s: 2026-09_mmij_3.jpg
     w: 1800
