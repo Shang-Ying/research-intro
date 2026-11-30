@@ -153,6 +153,39 @@
   title: 加入|史丹佛大學|能源|科學|與|工程系 <a href="https://tartakovsky.stanford.edu/research" target="_blank" rel="noopener">數據驅動|建模|與|模擬|組</a>
   body:
   - kv: [Host：, '<a href="https://profiles.stanford.edu/daniel-tartakovsky" target="_blank" rel="noopener">Daniel Tartakovsky</a>']
+  photos:
+  - s: 2024-07_stanford_1.jpg
+    w: 1600
+    h: 1200
+    c: 研究組|合影 @ ARCO Courtyard
+  - s: 2024-07_stanford_3.jpg
+    w: 1800
+    h: 916
+    c: 研究組|討論會
+  - s: 2024-07_stanford_4.jpg
+    w: 1600
+    h: 758
+    c: 研究組|聚餐
+  - s: 2024-07_stanford_5.jpg
+    w: 1500
+    h: 1125
+    c: 系上|夏季|派對
+  - s: 2024-07_stanford_2.jpg
+    w: 1130
+    h: 425
+    c: 系館|博士後|名牌
+  - s: 2024-07_stanford_6.jpg
+    w: 1800
+    h: 1350
+    c: 系上|歲末|聚會
+  - s: 2024-07_stanford_7.jpg
+    w: 1600
+    h: 1200
+    c: Doerr 永續|學院|系館|秋景
+  - s: 2024-07_stanford_8.jpg
+    w: 1350
+    h: 1800
+    c: Main Quad 迴廊
 
 - ym: 2024-02
   cat: award

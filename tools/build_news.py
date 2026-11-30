@@ -64,6 +64,7 @@ CATS = {
 }
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 I_CAP = 8  # entrance-animation index is capped at 8
+PH_MAX = 4  # photo tiles shown per item; the rest are reached in the viewer ("+N" on the last tile)
 
 PHOTO_ICON = ('<svg class="pic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" '
               'height="10" rx="1.5"/><circle cx="6" cy="6.6" r="1.2"/><path d="m2.8 12 3.6-3.4 2.4 '
@@ -88,14 +89,18 @@ def render_photos(photos, title):
                    "_c": c})
     key = Path(photos[0]["s"]).stem.replace("-", "")
     pid = "ph" + key
-    sar = sum(p["w"] / p["h"] for p in ps)
+    # more than PH_MAX photos: show the first PH_MAX tiles (one large + a row below), the last with "+N";
+    # the viewer (data-set) still pages through all of them
+    vis = ps[:PH_MAX]
+    extra = len(ps) - len(vis)
+    sar = sum(p["w"] / p["h"] for p in vis)
     data = json.dumps([{k: p[k] for k in ("s", "c", "a", "w", "h")} for p in ps], ensure_ascii=False)
     out = [f'<div class="phw"><button class="pht" type="button" aria-expanded="false" '
            f'aria-controls="{pid}">{PHOTO_ICON}<span>照片</span>{CHEVRON}</button>'
            f'<div class="phc" id="{pid}"><div class="phi">'
-           f'<figure class="ph n{len(ps)}" data-set="{html.escape(data, quote=True)}">'
-           f'<div class="pg" style="--sar:{sar:.4f};--n:{len(ps)}">']
-    for i, p in enumerate(ps):
+           f'<figure class="ph n{len(vis)}" data-set="{html.escape(data, quote=True)}">'
+           f'<div class="pg" style="--sar:{sar:.4f};--n:{len(vis)}">']
+    for i, p in enumerate(vis):
         ar = p["w"] / p["h"]
         stem, ext = p["s"].rsplit(".", 1)
         small = f"{stem}_s.{ext}"
@@ -107,12 +112,17 @@ def render_photos(photos, title):
             img = f'<img src="{p["s"]}" '
         img += (f'width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async" '
                 f'alt="{html.escape(p["a"], quote=True)}">')
+        more = ""
+        if extra and i == len(vis) - 1:
+            more = f'<span class="more" aria-hidden="true">+{extra}</span>'
+            label += f"（共 {len(ps)} 張）"
         out.append(f'<button class="pt" type="button" data-i="{i}" style="--ar:{ar:.4f}" '
-                   f'aria-label="{html.escape(label, quote=True)}">{img}</button>')
+                   f'aria-label="{html.escape(label, quote=True)}">{img}{more}</button>')
     out.append("</div>")
-    caps = [p["_c"] for p in ps if p["_c"]]
+    caps = [p["_c"] for p in vis if p["_c"]]
     if caps:
-        out.append(f"<figcaption>{wbr(' / '.join(caps))}</figcaption>")
+        cap = " / ".join(caps) + (f"　共 {len(ps)} 張" if extra else "")
+        out.append(f"<figcaption>{wbr(cap)}</figcaption>")
     out.append("</figure></div></div></div>")
     return "".join(out)
 
