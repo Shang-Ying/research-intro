@@ -79,11 +79,11 @@
   - s: 2026-10_tartakovsky_9.jpg
     w: 1350
     h: 1800
-    c: 體驗|機車|代步
+    c: Daniel in a helmet
   - s: 2026-10_tartakovsky_4.jpg
     w: 1206
     h: 1679
-    c: 布袋戲|展覽
+    c: Daniel with the puppet
   - s: 2026-10_tartakovsky_8.jpg
     w: 1350
     h: 1800
@@ -396,7 +396,8 @@
   photos:
   - s: 2024-02_nstc_award_1.jpg
     w: 1359
-    h: 1800
+    h: 1105
+    full: 2024-02_nstc_award_1_full.jpg
     c: 獎狀
 
 - ym: 2024-02
