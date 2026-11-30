@@ -46,6 +46,7 @@
 - ym: 2026-10
   cat: visit
   title: 接待|史丹佛大學 Daniel Tartakovsky 教授於 10 月 4 日至 10 月 10 日|來台|訪問
+  photo_layout: lead
   photos:
   - s: 2026-10_tartakovsky_1.jpg
     w: 1800
@@ -118,6 +119,7 @@
   body:
   - li: 應用熱力學 Applied Thermodynamics
   - li: 資源工程|概論 Introduction to Resources Engineering
+  photo_layout: lead
   photos:
   - s: 2026-09_intro_re_1.jpg
     w: 1800

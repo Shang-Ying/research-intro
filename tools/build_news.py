@@ -29,6 +29,7 @@ Data format (news/news.yaml): a list of items, newest first.
       - kv:   [期刊：, Journal name]
       - li:   numbered list line (numbers are automatic)
       - ln:   plain line
+    photo_layout: lead       # optional: first photo shown whole and full width, the rest in a row below
     photos:                  # optional; files live in news/img/
       - s: 2026-11_hydrogeo_field_1.jpg   # full size; <name>_s.jpg is the 900 px copy
         w: 1130
@@ -83,7 +84,7 @@ def plain(s):
     return re.sub(r"<[^>]+>", "", str(s)).replace("|", "")
 
 
-def render_photos(photos, title):
+def render_photos(photos, title, lead=False):
     ps = []
     for p in photos:
         c = str(p.get("c", "") or "")
@@ -102,7 +103,7 @@ def render_photos(photos, title):
     out = [f'<div class="phw"><button class="pht" type="button" aria-expanded="false" '
            f'aria-controls="{pid}">{PHOTO_ICON}<span>照片</span>{CHEVRON}</button>'
            f'<div class="phc" id="{pid}"><div class="phi">'
-           f'<figure class="ph n{len(vis)}" data-set="{html.escape(data, quote=True)}">'
+           f'<figure class="ph n{len(vis)}{" lead" if lead else ""}" data-set="{html.escape(data, quote=True)}">'
            f'<div class="pg" style="--sar:{sar:.4f};--n:{len(vis)}">']
     for i, p in enumerate(vis):
         ar = p["w"] / p["h"]
@@ -177,7 +178,7 @@ def render_item(it, gi, first, last):
         else:
             raise ValueError(f"unknown body line type {k!r} in {ym} {plain(it['title'])}")
     if it.get("photos"):
-        body.append(render_photos(it["photos"], it["title"]))
+        body.append(render_photos(it["photos"], it["title"], it.get("photo_layout") == "lead"))
     return (f'<article class="{" ".join(cls)}" data-cat="{cat}" data-ym="{ym}" '
             f'style="--i:{min(gi, I_CAP)};--c:{col}">{t}<div class="bd">{"".join(body)}</div></article>')
 
