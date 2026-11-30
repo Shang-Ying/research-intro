@@ -18,7 +18,7 @@
 | `index.html` | 115-1 資源工程概論簡報（網頁版） | RESEARCH |
 | `explore/`、`fonts/` | 先前的設計方案和字型挑選草稿 | 不嵌入 |
 
-LIFE 是 Google Sites 原生頁面（照片輪播），不在這個 repo 裡。HOME、CV 的學術連結按鈕用各網站官方 logo，檔案在 `home/img/lk/`（CV 也引用這裡）。
+LIFE 頁的照片輪播在 `life/`（資料檔 `life/photos.yaml`，見下方〈LIFE 照片〉）；頁面上方的社群圖示是 Google Sites 原生內容。HOME、CV 的學術連結按鈕用各網站官方 logo，檔案在 `home/img/lk/`（CV 也引用這裡）。
 
 公開網址：`https://shang-ying.github.io/subsurface-simulation-intro/<資料夾>/`
 
@@ -54,6 +54,19 @@ python3 tools/build_news.py --check  # 檢查以上三者是否都和 yaml／頁
   - 頁面上顯示的 900 px WebP 縮圖（`_s.webp`）和「照片」按鈕上的小方圖（`_t.webp`）由 `build_news.py` 自動產生，不用手動做。
   - 檔名格式：`YYYY-MM_主題_序號`。
 - 頁面上方的 CSS、篩選按鈕、JS 都直接寫在 `news/index.html` 裡，要改就直接改那個檔；產生腳本只會覆寫 `<main>` 時間軸和年份跳轉列。
+
+## LIFE 照片
+
+```bash
+python3 tools/build_life.py add <照片檔> --caption "Osaka Castle"          # 加在最後
+python3 tools/build_life.py add <照片檔> --caption "Osaka Castle" --first  # 加在最前面
+python3 tools/build_life.py          # 手改 life/photos.yaml（順序、說明、刪除）後重新產生
+python3 tools/build_life.py --check
+```
+
+- `add` 會轉正方向、去除 EXIF／GPS，存成 `life/img/NN.webp`（長邊 1600 px）和 `NN_t.webp`（160 px 方形縮圖），並寫進 `photos.yaml`。
+- `photos.yaml` 由上到下就是播放順序；刪掉一筆就不會再顯示（圖檔可以一起刪）。
+- 頁面只會先載入目前這張和前後兩張，縮圖列捲到才載入。
 
 ## 字型
 
