@@ -102,6 +102,15 @@
   - ln: Machine Learning Journal Club
 
 - ym: 2025-03
+  cat: visit
+  title: 參訪|史丹佛大學 SLAC 國家|加速器|實驗室 <span class="at">@ Menlo Park, California</span>
+  photos:
+  - s: 2025-03_slac_visit_1.jpg
+    w: 1426
+    h: 1070
+    c: 3 月 20 日|參訪|合影
+
+- ym: 2025-03
   cat: talk
   title: 台中|北盆地|抗旱井|水位|不確定性量化|研究|報告 <span class="at">@ Stanford Green Earth</span>
 
