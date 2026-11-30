@@ -45,7 +45,9 @@
 
 - ym: 2026-10
   cat: visit
-  title: 接待|史丹佛大學 Daniel Tartakovsky 教授於 10 月 4 日至 10 月 10 日|來台|訪問
+  title: 接待|史丹佛大學 Daniel Tartakovsky 教授|來台|訪問
+  body:
+  - kv: [期間：, 10 月 4 日至 10 月 10 日]
   photo_layout: lead
   photos:
   - s: 2026-10_tartakovsky_1.jpg

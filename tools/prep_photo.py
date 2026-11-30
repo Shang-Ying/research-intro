@@ -4,9 +4,9 @@
 Usage (from the repo root):
     python3 tools/prep_photo.py ~/Downloads/IMG_1234.jpg 2026-12_some_event_1 [--caption "合影"]
 
-Writes news/img/<name>.jpg (long side at most 1800 px) and, when wider than
-900 px, news/img/<name>_s.jpg (900 px wide). Rotation from the camera is
-applied and all metadata (EXIF, GPS location) is removed.
+Writes news/img/<name>.jpg (long side at most 1800 px). Rotation from the
+camera is applied and all metadata (EXIF, GPS location) is removed. The 900 px
+WebP thumbnail (<name>_s.webp) is made by tools/build_news.py.
 """
 import argparse
 from pathlib import Path
@@ -33,9 +33,6 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     save(im, OUT / f"{a.name}.jpg")
     w, h = im.size
-    if w > 900:
-        s = im.resize((900, round(h * 900 / w)), Image.LANCZOS)
-        save(s, OUT / f"{a.name}_s.jpg")
     print("  photos:")
     print(f"  - s: {a.name}.jpg")
     print(f"    w: {w}")

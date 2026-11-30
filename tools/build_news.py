@@ -31,7 +31,8 @@ Data format (news/news.yaml): a list of items, newest first.
       - ln:   plain line
     photo_layout: lead       # optional: first photo shown whole and full width, the rest in a row below
     photos:                  # optional; files live in news/img/
-      - s: 2026-11_hydrogeo_field_1.jpg   # full size; <name>_s.jpg is the 900 px copy
+      - s: 2026-11_hydrogeo_field_1.jpg   # full size (opened by the viewer); the page shows
+                                          #   <name>_s.webp, a 900 px WebP made automatically
         w: 1130
         h: 929
         c: caption shown under the photo (may be empty)
@@ -70,10 +71,10 @@ MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "No
 I_CAP = 8  # entrance-animation index is capped at 8
 PH_MAX = 4  # photo tiles shown per item; the rest are reached in the viewer ("+N" on the last tile)
 
-PHOTO_ICON = ('<svg class="pic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" '
-              'height="10" rx="1.5"/><circle cx="6" cy="6.6" r="1.2"/><path d="m2.8 12 3.6-3.4 2.4 '
-              '2.2 1.8-1.6 2.6 2.4"/></svg>')
-CHEVRON = '<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+LINK_ICON = ('<svg class="lki" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3.5H4.25A1.25 1.25 0 0 0 3 4.75v7'
+             'A1.25 1.25 0 0 0 4.25 13h7a1.25 1.25 0 0 0 1.25-1.25V9"/><path d="M9.5 2.75h3.75V6.5M13.25 2.75 7.75 8.25"/>'
+             '</svg>')
+CHEVRON ='<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 
 
 def wbr(s):
@@ -100,21 +101,25 @@ def render_photos(photos, title, lead=False):
     sar = sum(p["w"] / p["h"] for p in vis)
     # the viewer opens "full" when given (e.g. the uncropped photo behind a cropped thumbnail)
     data = json.dumps([{"s": p["v"], **{k: p[k] for k in ("c", "a", "w", "h")}} for p in ps], ensure_ascii=False)
+    # the folded toggle shows a tiny square preview of the first photo (<name>_t.webp, ~2 KB) and the count
+    tn = Path(photos[0]["s"]).stem + "_t.webp"
     out = [f'<div class="phw"><button class="pht" type="button" aria-expanded="false" '
-           f'aria-controls="{pid}">{PHOTO_ICON}<span>照片</span>{CHEVRON}</button>'
+           f'aria-controls="{pid}" aria-label="照片（{len(ps)} 張）">'
+           f'<img class="ptn" src="img/{tn}" width="22" height="22" alt="" loading="lazy" decoding="async">'
+           f'<span>照片</span><span class="pn num">{len(ps)}</span>{CHEVRON}</button>'
            f'<div class="phc" id="{pid}"><div class="phi">'
            f'<figure class="ph n{len(vis)}{" lead" if lead else ""}" data-set="{html.escape(data, quote=True)}">'
            f'<div class="pg" style="--sar:{sar:.4f};--n:{len(vis)}">']
     for i, p in enumerate(vis):
         ar = p["w"] / p["h"]
         stem, ext = p["s"].rsplit(".", 1)
-        small = f"{stem}_s.{ext}"
+        small = f"{stem}_s.webp"  # WebP thumbnail made by ensure_webp(); the large JPEG stays for 2x screens
         label = "檢視照片" + (f"：{p['c']}" if p["c"] else "")
         if p["w"] > 900:
             img = (f'<img src="{small}" srcset="{small} 900w, {p["s"]} {p["w"]}w" '
                    f'sizes="(max-width:640px) 92vw, 600px" ')
         else:
-            img = f'<img src="{p["s"]}" '
+            img = f'<img src="{small}" '
         img += (f'width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async" '
                 f'alt="{html.escape(p["a"], quote=True)}">')
         more = ""
@@ -159,7 +164,7 @@ def render_item(it, gi, first, last):
     title = wbr(it["title"])
     if it.get("link"):
         title += (f'<a class="pill" href="{it["link"]}" target="_blank" rel="noopener" '
-                  f'aria-label="開啟連結（新分頁）">Link<span aria-hidden="true">↗</span></a>')
+                  f'aria-label="開啟論文連結（新分頁）">{LINK_ICON}<span>Link</span></a>')
     body = [f'<p class="meta"><span class="tag" style="--c:{col}"><svg class="ci" aria-hidden="true" focusable="false">'
             f'<use href="#ci-{cat}"/></svg>{zh}<span class="te"> {en}'
             f'</span></span><span class="new" hidden>NEW</span></p><h3 class="tt">{title}</h3>']
@@ -249,12 +254,50 @@ def build_home(page_html, items):
     return page_html
 
 
+IMG = ROOT / "news" / "img"
+WEBP_Q = 80
+
+
+def ensure_webp(items, check):
+    """Make <name>_s.webp (thumbnail, <= 900 px wide) for every photo, from the full-size JPEG.
+
+    Returns the thumbnails that are missing or older than their source."""
+    todo = []
+    for it in items:
+        for i, p in enumerate(it.get("photos") or []):
+            src = IMG / p["s"]
+            outs = [(IMG / f"{src.stem}_s.webp", "s")]
+            if i == 0:  # square preview on the folded "照片" toggle
+                outs.append((IMG / f"{src.stem}_t.webp", "t"))
+            for out, kind in outs:
+                if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+                    todo.append((src, out, kind))
+    if check or not todo:
+        return [o.relative_to(ROOT).as_posix() for _, o, _ in todo]
+    from PIL import Image, ImageOps
+    for src, out, kind in todo:
+        with Image.open(src) as im:
+            im = im.convert("RGB")
+            if kind == "t":
+                im = ImageOps.fit(im, (66, 66), Image.LANCZOS)  # 22 px at 3x
+                im.save(out, "WEBP", quality=72, method=6)
+            else:
+                if im.width > 900:
+                    im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)
+                im.save(out, "WEBP", quality=WEBP_Q, method=6)
+        print(f"wrote {out.relative_to(ROOT).as_posix()}")
+    return []
+
+
 def main():
     items = yaml.safe_load(DATA.read_text(encoding="utf-8"))
+    check = "--check" in sys.argv
+    missing = ensure_webp(items, check)
+    for m in missing:
+        print(f"{m}: missing")
     pages = [(PAGE, build(PAGE.read_text(encoding="utf-8"), items)),
              (HOME, build_home(HOME.read_text(encoding="utf-8"), items))]
-    check = "--check" in sys.argv
-    stale = []
+    stale = list(missing)
     for path, new in pages:
         old = path.read_text(encoding="utf-8")
         rel = path.relative_to(ROOT).as_posix()

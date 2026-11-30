@@ -15,10 +15,10 @@
 | `news/` | 最新消息時間軸（**由資料檔產生，見下方**） | NEWS |
 | `members/` | 研究室成員（學生卡片） | MEMBERS |
 | `cv/` | 履歷 | CV |
-| `index.html` | 115-1 資源工程概論簡報（網頁版） | 不嵌入（課程用） |
+| `index.html` | 115-1 資源工程概論簡報（網頁版） | RESEARCH |
 | `explore/`、`fonts/` | 先前的設計方案和字型挑選草稿 | 不嵌入 |
 
-RESEARCH、LIFE、OFFICE HOURS 三頁是 Google Sites 原生頁面，不在這個 repo 裡。
+LIFE 是 Google Sites 原生頁面（照片輪播），不在這個 repo 裡。HOME、CV 的學術連結按鈕用各網站官方 logo，檔案在 `home/img/lk/`（CV 也引用這裡）。
 
 公開網址：`https://shang-ying.github.io/subsurface-simulation-intro/<資料夾>/`
 
@@ -45,12 +45,13 @@ python3 tools/build_news.py --check  # 檢查以上三者是否都和 yaml／頁
 - 分類 `cat` 只能是下列其中一個：`paper` 論文、`talk` 演講、`conf` 研討會、`teach` 教學、`service` 服務、`award` 獲獎、`visit` 交流、`project` 計畫。
 - 文字中的 `|` 代表中文斷行點，產生時會轉成 `<wbr>`。請標在詞和詞之間，例如 `水文地質學|課程|參訪`，手機上標題才不會從詞中間斷開。
 - 地點用 `<span class="at">@ 地點</span>` 標示，會顯示成灰字。
-- 論文類加上 `link:`（DOI 網址），會自動產生「Link ↗」按鈕。
+- 論文類加上 `link:`（DOI 網址），會自動產生「Link」按鈕。
 - 照片的處理：
   ```bash
   python3 tools/prep_photo.py <原始照片> 2026-12_主題_1 --caption "說明"
   ```
-  - 這個指令會轉正方向、去除 EXIF 和 GPS 等資料、縮成 1800 px 大圖加 900 px 小圖，並印出可以直接貼進 yaml 的內容。
+  - 這個指令會轉正方向、去除 EXIF 和 GPS 等資料、縮成 1800 px 大圖，並印出可以直接貼進 yaml 的內容。
+  - 頁面上顯示的 900 px WebP 縮圖（`_s.webp`）和「照片」按鈕上的小方圖（`_t.webp`）由 `build_news.py` 自動產生，不用手動做。
   - 檔名格式：`YYYY-MM_主題_序號`。
 - 頁面上方的 CSS、篩選按鈕、JS 都直接寫在 `news/index.html` 裡，要改就直接改那個檔；產生腳本只會覆寫 `<main>` 時間軸和年份跳轉列。
 
@@ -98,10 +99,11 @@ python3 -m http.server 8000
 
 ## 待辦／先前的建議（使用者尚未決定）
 
-2026-11 檢視 Google Sites 時提出過以下幾點，使用者還沒決定要做哪些：
+2026-12 通盤檢視時提出過以下幾點，使用者決定先不動：
 
-- RESEARCH 頁抓不到文字內容，可能需要補上研究主題、代表著作和學術連結。
-- 新增「加入我們／Prospective Students」招生區塊。
-- 新增 Teaching 頁，整理各學期開課。
-- OFFICE HOURS 頁補上地點；確認預約表單不用登入也能開啟。
-- LIFE 頁的「RECENT SNAPS」目前是空的。
+- 手機看 Google Sites 時，嵌入框只有約 450–490 px 高、要在框內捲動（Google Sites 依寬度等比例縮放嵌入框）；可考慮手機版加「開啟完整頁面 ↗」按鈕。
+- RESEARCH 頁目前嵌的是資源工程概論簡報，不是研究介紹；可另做符合全站風格的研究頁。
+- HOME「經歷」沒列成大博士後（2022–2026）；NEWS 沒有 2026/8 到任成大、2026/2 到任臺南大學兩則。
+- NEWS 論文、演講各則的欄位寫法不一致；CV 的 CO2 未用下標、Stanford 所在地寫成 Palo Alto、缺教學段落。
+- MEMBERS：王永凱沒有照片；「115-1 教師交辦事項」放在擔任助教下。
+- 新增「加入我們／Prospective Students」招生區塊、Teaching 頁（2026-11 提過）。
