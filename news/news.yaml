@@ -234,6 +234,17 @@
   cat: talk
   title: 演講：放射性廢棄物|最終處置|技術|發展－加熱器|試驗|資料同化|模式 <span class="at">@ 國家|原子能|科技|研究院|化學所</span>
 
+- ym: 2023-12
+  cat: conf
+  title: 研討會|發表
+  body:
+  - ln: AGU Fall Meeting 2023 <span class="at">@ San Francisco, California</span>
+  photos:
+  - s: 2023-12_agu_1.jpg
+    w: 1500
+    h: 1320
+    c: AGU23|會場 Moscone Center
+
 - ym: 2023-11
   cat: talk
   title: 演講：動態|自適應|地下|建模 <span class="at">@ BGS 英國地質調查所|雙邊|國合|計畫</span>
