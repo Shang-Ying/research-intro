@@ -22,6 +22,8 @@ Data format (news/news.yaml): a list of items, newest first.
     cat: teach               # paper | talk | conf | teach | service | award | visit | project
     title: 水文地質學|課程|參訪 <span class="at">@ 雲林縣|口湖鄉</span>
     link: https://doi.org/…  # optional: adds the "Link ↗" pill after the title
+    home: 水文地質學|課程|參訪：…  # optional: text for HOME's 最新消息 (default: the title,
+                             #   plus "：<題目>" for talk/conf items)
     body:                    # optional lines under the title, in order
       - kv_t: [題目：, Paper title]     # key/value, title style
       - kv:   [期刊：, Journal name]
@@ -218,7 +220,14 @@ def render_home_item(it):
     label = f"{y}.{m}"
     if it.get("to"):
         label += f"–{int(it['to']):02d}"
-    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(it["title"]))).strip()
+    text = it.get("home")
+    if not text:
+        text = str(it["title"])
+        # talks and conference papers have a short heading ("學術演講"); add the talk title after it
+        topic = next((b["kv_t"][1] for b in it.get("body") or [] if "kv_t" in b), None)
+        if it["cat"] in ("talk", "conf") and topic:
+            text += "：" + str(topic)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", str(text))).strip()
     return (f'<li class="hv"><a href="{HOME_NEWS_URL}" target="_blank" rel="noopener" '
             f'title="最新消息頁（新分頁開啟）"><time datetime="{ym}">{label}</time>'
             f'<span>{wbr(text)}</span></a></li>')

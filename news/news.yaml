@@ -4,7 +4,11 @@
 
 - ym: 2026-11
   cat: teach
-  title: 水文地質學|課程|參訪：霖昌工程 汪柏岑|博士|現場|試驗 <span class="at">@ 雲林縣|口湖鄉</span>
+  title: 水文地質學|課程|參訪
+  home: 水文地質學|課程|參訪：霖昌工程 汪柏岑|博士|現場|試驗
+  body:
+  - kv: [內容：, 霖昌工程 汪柏岑|博士|現場|試驗]
+  - kv: [地點：, 雲林縣|口湖鄉]
   photos:
   - s: 2026-11_hydrogeo_field_1.jpg
     w: 1130
@@ -12,7 +16,11 @@
 
 - ym: 2026-10
   cat: talk
-  title: 成大|水利|及|海洋工程|學系|專題演講：從|水文地質|到|資源工程|應用 <span class="at">@ 海工|教學大樓 2F 演講廳</span>
+  title: 專題|演講
+  body:
+  - kv_t: [題目：, 從|水文地質|到|資源工程|應用]
+  - kv: [單位：, 成大|水利|及|海洋工程|學系]
+  - kv: [地點：, 海工|教學大樓 2F 演講廳]
   photos:
   - s: 2026-10_ncku_hoe_talk_1.jpg
     w: 1706
@@ -29,7 +37,10 @@
 
 - ym: 2026-09
   cat: talk
-  title: 日本資源・素材學會 (MMIJ) 交流演講：A Physics-Informed Neural Network for Geomechanical Problem
+  title: 交流|演講
+  body:
+  - kv_t: [題目：, A Physics-Informed Neural Network for Geomechanical Problem]
+  - kv: [單位：, 日本資源・素材學會 (MMIJ)]
   photos:
   - s: 2026-09_mmij_1.jpg
     w: 1186
@@ -76,8 +87,9 @@
   cat: conf
   title: 研討會|發表
   body:
-  - ln: Uncertainty Quantification for Groundwater Level in Taichung Basin by Method of Distribution
-  - ln: Oral Presentation, GSK2025 <span class="at">@ South Korea</span>
+  - kv_t: [題目：, Uncertainty Quantification for Groundwater Level in Taichung Basin by Method of Distribution]
+  - kv: [會議：, GSK2025]
+  - kv: [地點：, South Korea]
 
 - ym: 2025-06
   cat: service
@@ -89,8 +101,9 @@
   cat: conf
   title: 研討會|發表
   body:
-  - ln: An Efficient Approach to Probabilistic Groundwater Flow Modeling for Emergency Well Design
-  - ln: Oral Presentation, InterPore2025 <span class="at">@ Albuquerque, New Mexico</span>
+  - kv_t: [題目：, An Efficient Approach to Probabilistic Groundwater Flow Modeling for Emergency Well Design]
+  - kv: [會議：, InterPore2025]
+  - kv: [地點：, 'Albuquerque, USA']
   photos:
   - s: 2025-05_interpore_2.jpg
     w: 1477
@@ -109,14 +122,15 @@
   cat: talk
   title: 受邀|產學聯盟|演講
   body:
-  - ln: 二氧化碳|地質封存|注入井|完整性|力學性質|分析
-  - ln: <a href="https://suetrid.stanford.edu/" target="_blank" rel="noopener">SUETRI-D</a> Affiliate Annual Meeting <span class="at">@ Stanford ESE</span>
-  - ln: 機器學習|小組討論會
-  - ln: Machine Learning Journal Club
+  - kv_t: [題目：, 二氧化碳|地質封存|注入井|完整性|力學性質|分析]
+  - kv: [會議：, '<a href="https://suetrid.stanford.edu/" target="_blank" rel="noopener">SUETRI-D</a> Affiliate Annual Meeting、Machine Learning Journal Club']
+  - kv: [單位：, Stanford ESE]
 
 - ym: 2025-03
   cat: visit
-  title: 參訪|史丹佛大學 SLAC 國家|加速器|實驗室 <span class="at">@ Menlo Park, California</span>
+  title: 參訪|史丹佛大學 SLAC 國家|加速器|實驗室
+  body:
+  - kv: [地點：, 'Menlo Park, USA']
   photos:
   - s: 2025-03_slac_visit_1.jpg
     w: 1426
@@ -125,7 +139,10 @@
 
 - ym: 2025-03
   cat: talk
-  title: 台中|北盆地|抗旱井|水位|不確定性量化|研究|報告 <span class="at">@ Stanford Green Earth</span>
+  title: 研究|報告
+  body:
+  - kv_t: [題目：, 台中|北盆地|抗旱井|水位|不確定性量化]
+  - kv: [地點：, Stanford Green Earth]
 
 - ym: 2024-12
   cat: project
@@ -135,9 +152,10 @@
 
 - ym: 2024-11
   cat: talk
-  title: 廣義有限差分法|及|資料同化|模式|學術演講 <span class="at">@ Stanford Mitchell</span>
+  title: 學術|演講
   body:
-  - ln: 內容|包含|博士班|期間|的|研究，以及|最新|期刊論文|發表|中|的|成果
+  - kv_t: [題目：, 廣義有限差分法|及|資料同化|模式]
+  - kv: [地點：, Stanford Mitchell]
 
 - ym: 2024-10
   cat: paper
@@ -231,14 +249,18 @@
 
 - ym: 2024-02
   cat: talk
-  title: 演講：放射性廢棄物|最終處置|技術|發展－加熱器|試驗|資料同化|模式 <span class="at">@ 國家|原子能|科技|研究院|化學所</span>
+  title: 學術|演講
+  body:
+  - kv_t: [題目：, 放射性廢棄物|最終處置|技術|發展－加熱器|試驗|資料同化|模式]
+  - kv: [單位：, 國家|原子能|科技|研究院|化學所]
 
 - ym: 2023-12
   cat: conf
   title: 研討會|發表
   body:
-  - ln: 'Real-Time Data Assimilation in Subsurface Flow Modeling: Utilizing Meshless Method with Ensemble Kalman Filter'
-  - ln: AGU Fall Meeting 2023 <span class="at">@ San Francisco, California</span>
+  - kv_t: [題目：, 'Real-Time Data Assimilation in Subsurface Flow Modeling: Utilizing Meshless Method with Ensemble Kalman Filter']
+  - kv: [會議：, AGU Fall Meeting 2023]
+  - kv: [地點：, 'San Francisco, USA']
   photos:
   - s: 2023-12_agu_1.jpg
     w: 1500
@@ -247,7 +269,10 @@
 
 - ym: 2023-11
   cat: talk
-  title: 演講：動態|自適應|地下|建模 <span class="at">@ BGS 英國地質調查所|雙邊|國合|計畫</span>
+  title: 學術|演講
+  body:
+  - kv_t: [題目：, 動態|自適應|地下|建模]
+  - kv: [單位：, BGS 英國地質調查所（雙邊|國合|計畫）]
   photos:
   - s: 2023-11_bgs_1.jpg
     w: 1479
@@ -267,7 +292,7 @@
   to: 8
   title: 參加|北海道大學|暑期|研修課程 Advanced Nuclear Waste Management 及實習
   body:
-  - kv: [研修地點：, JAEA 幌延|地下研究中心、幌延|地圈|環境|研究所]
+  - kv: [地點：, JAEA 幌延|地下研究中心、幌延|地圈|環境|研究所]
   photos:
   - s: 2023-07_hokudai_1.jpg
     w: 1800
@@ -303,8 +328,9 @@
   cat: conf
   title: 研討會|發表
   body:
-  - ln: Adaptive node adjustment for real-time subsurface flow modeling
-  - ln: InterPore2023 <span class="at">@ Edinburgh, UK</span>
+  - kv_t: [題目：, Adaptive node adjustment for real-time subsurface flow modeling]
+  - kv: [會議：, InterPore2023]
+  - kv: [地點：, 'Edinburgh, UK']
   photos:
   - s: 2023-05_interpore_1.jpg
     w: 1800
