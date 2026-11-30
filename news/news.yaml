@@ -240,6 +240,11 @@
   - kv_t: [題目：, 二氧化碳|地質封存|注入井|完整性|力學性質|分析]
   - kv: [會議：, '<a href="https://suetrid.stanford.edu/" target="_blank" rel="noopener">SUETRI-D</a> Affiliate Annual Meeting、Machine Learning Journal Club']
   - kv: [單位：, Stanford ESE]
+  photos:
+  - s: 2025-04_suetrid_1.jpg
+    w: 1485
+    h: 589
+    c: SUETRI-D 年會|合影
 
 - ym: 2025-03
   cat: visit
