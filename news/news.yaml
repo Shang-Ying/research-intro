@@ -3,6 +3,15 @@
 # 欄位說明見 tools/build_news.py 開頭；"|" 代表中文斷行點 <wbr>。
 
 - ym: 2026-11
+  cat: service
+  title: 參與|岩盤工程暨工程地質學會|會員委員會
+  photos:
+  - s: 2026-11_tsrm_member_1.jpg
+    w: 1477
+    h: 523
+    c: 會員|委員會|餐敘
+
+- ym: 2026-11
   cat: teach
   title: 水文地質學|課程|參訪
   home: 水文地質學|課程|參訪：霖昌工程 汪柏岑|博士|現場|試驗
