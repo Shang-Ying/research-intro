@@ -91,6 +91,19 @@
   body:
   - ln: An Efficient Approach to Probabilistic Groundwater Flow Modeling for Emergency Well Design
   - ln: Oral Presentation, InterPore2025 <span class="at">@ Albuquerque, New Mexico</span>
+  photos:
+  - s: 2025-05_interpore_2.jpg
+    w: 1477
+    h: 1108
+    c: 分組|議程|現場
+  - s: 2025-05_interpore_1.jpg
+    w: 1108
+    h: 1477
+    c: InterPore2025|會場
+  - s: 2025-05_interpore_3.jpg
+    w: 1107
+    h: 1477
+    c: Sandia Peak|纜車
 
 - ym: 2025-04
   cat: talk
