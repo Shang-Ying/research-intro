@@ -183,15 +183,15 @@ button{cursor:pointer}
 .av.ini{background:var(--bg);color:var(--fg)}
 .av.ini b{font:600 36px/1 var(--sans)}
 .mh .mn{padding-bottom:4px}
-/* photo: hover / focus / tap shows the full, uncropped picture, grown from the thumbnail's corner */
+/* photo: hover / keyboard / tap shows the full, uncropped picture as large as the window allows,
+   grown from the thumbnail (one shared viewer, #pvx, placed by script inside the viewport) */
 .avw{position:relative;flex:none;display:block;cursor:zoom-in;border-radius:6px}
-.avw .pv{position:absolute;left:-6px;top:-6px;z-index:6;width:240px;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#E9EEF5;
- box-shadow:0 0 0 1px #DCE5EC,0 18px 40px -14px rgba(31,58,95,.45);opacity:0;visibility:hidden;transform:scale(.42);transform-origin:0 0;
- transition:opacity .22s ease,transform .26s cubic-bezier(.2,.7,.2,1),visibility 0s linear .26s;pointer-events:none}
-.avw .pv img{width:100%;height:100%;object-fit:cover;display:block}
-.avw:hover .pv,.avw:focus-visible .pv,.avw.on .pv{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.mc:has(.avw:hover),.mc:has(.avw.on),.mc:has(.avw:focus-visible){z-index:4}
-@media (prefers-reduced-motion:reduce){.avw .pv{transition:none;transform:none}}
+#pvx{position:fixed;left:0;top:0;z-index:50;border-radius:8px;overflow:hidden;background:#E9EEF5;
+ box-shadow:0 0 0 1px rgba(31,58,95,.12),0 30px 70px -20px rgba(31,58,95,.55);opacity:0;visibility:hidden;transform:scale(.2);
+ transition:opacity .2s ease,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s linear .3s;pointer-events:none}
+#pvx.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+#pvx img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){#pvx{transition:none;transform:none}}
 .av.sm{width:34px;height:34px}.av.sm.ini b{font-size:15px}
 .mn{min-width:0}
 .mn h3{font:600 20px/1.3 var(--sans);color:var(--navy);margin:0;letter-spacing:.14em;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
@@ -247,9 +247,7 @@ button{cursor:pointer}
 @media (max-width:640px){
  .mc{padding:18px 16px 12px}
  .mh{gap:14px;padding-bottom:14px}
- .av{width:76px;height:95px;border-radius:5px}.av.ini b{font-size:29px}
- .avw .pv{width:210px}
- .mn h3{font-size:17px}
+ .av{width:76px;height:95px;border-radius:5px}.av.ini b{font-size:29px} .mn h3{font-size:17px}
  .mn .yr{font-size:12px;margin-top:4px}
  .fd{grid-template-columns:1fr;padding-top:2px}
  .fd dt{padding:12px 0 2px;line-height:1.4;font-size:11px}
@@ -271,7 +269,7 @@ button{cursor:pointer}
 <div class="acts"></div>
 </div></header>
 <nav class="bar memnav" aria-label="章節"><div class="wrap"><div class="edge"><div class="scroller"><a class="chip" href="#phd" data-s="phd">博士生</a><a class="chip" href="#ms" data-s="ms">碩士生</a><a class="chip" href="#ug" data-s="ug">專題生</a></div></div></div><i class="prog"></i></nav>
-<div class="wrap"><main class="roster sheet" id="main"><section class="ms none" id="phd" aria-labelledby="h-phd"><div class="sh"><h2 id="h-phd">博士生</h2><span class="en">Ph.D. Students</span><a class="anc" href="#phd" aria-label="此節連結：博士生">#</a></div></section><section class="ms" id="ms" aria-labelledby="h-ms"><div class="sh"><h2 id="h-ms">碩士生</h2><span class="en">M.S. Students</span><a class="anc" href="#ms" aria-label="此節連結：碩士生">#</a></div><div class="grid n2"><article class="mc"><div class="mh"><span class="av ini" style="--bg:#E9EEF5;--fg:#1F3A5F" aria-hidden="true"><b>王</b></span><div class="mn"><h3>王永凱</h3><p class="yr"><span class="num">2026</span> 入學<span class="gr" data-enroll="2026" data-p="碩"> · 碩一</span></p></div></div><dl class="fd"><dt>研究題目</dt><dd class="tpc">地熱<wbr>數值<wbr>模式</dd><dt>關鍵字</dt><dd><ul class="kw"><li>地熱</li><li>數值模式</li><li>MRST</li></ul></dd><dt>擔任助教</dt><dd><ul class="ta"><li>115-1 資源工程<wbr>概論</li></ul></dd><dt>修課紀錄</dt><dd class="crs"><span>地質統計學</span>、<wbr><span>水文地質學</span>、<wbr><span>地熱能源資源</span>、<wbr><span>高等岩石力學</span>、<wbr><span>專題討論</span></dd></dl><p class="ml"><a href="mailto:N46151045@gs.ncku.edu.tw" aria-label="寄信給 王永凱：N46151045@gs.ncku.edu.tw"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.8 4.8 5.2 4 5.2-4"/></svg><span>N46151045@gs.ncku.edu.tw</span></a></p></article><article class="mc"><div class="mh"><span class="avw" data-full="img/su-qianlun-full.webp" tabindex="0" role="button" aria-label="查看 蘇千綸 的原始照片"><span class="av pic"><img src="img/su-qianlun.webp" width="320" height="400" alt="" decoding="async"></span><span class="pv" aria-hidden="true"></span></span><div class="mn"><h3>蘇千綸</h3><p class="yr"><span class="num">2026</span> 入學<span class="gr" data-enroll="2026" data-p="碩"> · 碩一</span></p></div></div><dl class="fd"><dt>研究題目</dt><dd class="tpc">放射性廢棄物<wbr>處置<wbr>數值<wbr>模式</dd><dt>關鍵字</dt><dd><ul class="kw"><li>放射性廢棄物處置</li><li>數值模式</li><li>OpenGeoSys</li></ul></dd><dt>擔任助教</dt><dd><ul class="ta"><li>115-1 資源工程<wbr>概論</li><li>115-1 教師<wbr>交辦<wbr>事項</li></ul></dd><dt>修課紀錄</dt><dd class="crs"><span>地質統計學</span>、<wbr><span>大地工程實務</span>、<wbr><span>水文地質學</span>、<wbr><span>高等岩石力學</span>、<wbr><span>專題討論</span></dd></dl><p class="ml"><a href="mailto:N46151053@gs.ncku.edu.tw" aria-label="寄信給 蘇千綸：N46151053@gs.ncku.edu.tw"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.8 4.8 5.2 4 5.2-4"/></svg><span>N46151053@gs.ncku.edu.tw</span></a></p></article></div></section><section class="ms none" id="ug" aria-labelledby="h-ug"><div class="sh"><h2 id="h-ug">大學部專題生</h2><span class="en">Undergraduate Researchers</span><a class="anc" href="#ug" aria-label="此節連結：大學部專題生">#</a></div></section></main></div>
+<div class="wrap"><main class="roster sheet" id="main"><section class="ms none" id="phd" aria-labelledby="h-phd"><div class="sh"><h2 id="h-phd">博士生</h2><span class="en">Ph.D. Students</span><a class="anc" href="#phd" aria-label="此節連結：博士生">#</a></div></section><section class="ms" id="ms" aria-labelledby="h-ms"><div class="sh"><h2 id="h-ms">碩士生</h2><span class="en">M.S. Students</span><a class="anc" href="#ms" aria-label="此節連結：碩士生">#</a></div><div class="grid n2"><article class="mc"><div class="mh"><span class="av ini" style="--bg:#E9EEF5;--fg:#1F3A5F" aria-hidden="true"><b>王</b></span><div class="mn"><h3>王永凱</h3><p class="yr"><span class="num">2026</span> 入學<span class="gr" data-enroll="2026" data-p="碩"> · 碩一</span></p></div></div><dl class="fd"><dt>研究題目</dt><dd class="tpc">地熱<wbr>數值<wbr>模式</dd><dt>關鍵字</dt><dd><ul class="kw"><li>地熱</li><li>數值模式</li><li>MRST</li></ul></dd><dt>擔任助教</dt><dd><ul class="ta"><li>115-1 資源工程<wbr>概論</li></ul></dd><dt>修課紀錄</dt><dd class="crs"><span>地質統計學</span>、<wbr><span>水文地質學</span>、<wbr><span>地熱能源資源</span>、<wbr><span>高等岩石力學</span>、<wbr><span>專題討論</span></dd></dl><p class="ml"><a href="mailto:N46151045@gs.ncku.edu.tw" aria-label="寄信給 王永凱：N46151045@gs.ncku.edu.tw"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.8 4.8 5.2 4 5.2-4"/></svg><span>N46151045@gs.ncku.edu.tw</span></a></p></article><article class="mc"><div class="mh"><span class="avw" data-full="img/su-qianlun-full.webp" tabindex="0" role="button" aria-label="查看 蘇千綸 的原始照片"><span class="av pic"><img src="img/su-qianlun.webp" width="320" height="400" alt="" decoding="async"></span></span><div class="mn"><h3>蘇千綸</h3><p class="yr"><span class="num">2026</span> 入學<span class="gr" data-enroll="2026" data-p="碩"> · 碩一</span></p></div></div><dl class="fd"><dt>研究題目</dt><dd class="tpc">放射性廢棄物<wbr>處置<wbr>數值<wbr>模式</dd><dt>關鍵字</dt><dd><ul class="kw"><li>放射性廢棄物處置</li><li>數值模式</li><li>OpenGeoSys</li></ul></dd><dt>擔任助教</dt><dd><ul class="ta"><li>115-1 資源工程<wbr>概論</li><li>115-1 教師<wbr>交辦<wbr>事項</li></ul></dd><dt>修課紀錄</dt><dd class="crs"><span>地質統計學</span>、<wbr><span>大地工程實務</span>、<wbr><span>水文地質學</span>、<wbr><span>高等岩石力學</span>、<wbr><span>專題討論</span></dd></dl><p class="ml"><a href="mailto:N46151053@gs.ncku.edu.tw" aria-label="寄信給 蘇千綸：N46151053@gs.ncku.edu.tw"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.8 4.8 5.2 4 5.2-4"/></svg><span>N46151053@gs.ncku.edu.tw</span></a></p></article></div></section><section class="ms none" id="ug" aria-labelledby="h-ug"><div class="sh"><h2 id="h-ug">大學部專題生</h2><span class="en">Undergraduate Researchers</span><a class="anc" href="#ug" aria-label="此節連結：大學部專題生">#</a></div></section></main></div>
 <div class="endpad" aria-hidden="true"></div>
 <button class="totop" id="totop" type="button" aria-label="回到頂端" tabindex="-1"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <div class="fadebot" id="fadebot" aria-hidden="true"></div>
@@ -315,15 +313,31 @@ window.__seq=function(els,step,cap){step=step||80;cap=cap||800;var vh=innerHeigh
  [].forEach.call(d.querySelectorAll('.edge'),function(e){var s=e.querySelector('.scroller');if(!s)return;
   function ed(){e.classList.toggle('l',s.scrollLeft>2);e.classList.toggle('r',s.scrollLeft+s.clientWidth<s.scrollWidth-2);}
   s.addEventListener('scroll',ed,{passive:true});addEventListener('resize',ed);ed();setTimeout(ed,600);});
- // member photos: load the full picture on first hover/focus/tap; tap toggles on touch screens
- [].forEach.call(d.querySelectorAll('.avw[data-full]'),function(w){var pv=w.querySelector('.pv');
-  function load(){if(pv.firstChild)return;var i=new Image();i.alt='';i.decoding='async';i.src=w.getAttribute('data-full');pv.appendChild(i);}
-  w.addEventListener('mouseenter',load);w.addEventListener('focus',load);
-  w.addEventListener('click',function(e){e.stopPropagation();load();if(!(window.matchMedia&&matchMedia('(hover:hover)').matches))w.classList.toggle('on');});
-  w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();w.classList.toggle('on');}
-   else if(e.key==='Escape'){w.classList.remove('on');w.blur();}});
-  d.addEventListener('click',function(){w.classList.remove('on');});
-  addEventListener('scroll',function(){w.classList.remove('on');},{passive:true});});
+ // member photos: the full picture (3:4) opens as large as the window allows, grown from the thumbnail.
+ // mouse: while hovering the thumbnail; touch: tap to open, tap anywhere / scroll to close; keyboard: Enter, Esc.
+ // the large file is fetched only when the pointer reaches the card (or on focus/tap), never on page load.
+ (function(){var ws=d.querySelectorAll('.avw[data-full]');if(!ws.length)return;
+  var hov=window.matchMedia&&matchMedia('(hover:hover)').matches,px=d.createElement('div'),pi=new Image(),cur=null;
+  px.id='pvx';px.setAttribute('aria-hidden','true');pi.alt='';pi.decoding='async';px.appendChild(pi);d.body.appendChild(px);
+  function warm(w){var s=w.getAttribute('data-full');if(pi.getAttribute('src')!==s)pi.src=s;}
+  function place(w){var M=innerWidth<640?10:16,r=w.getBoundingClientRect(),vw=de.clientWidth,vh=innerHeight,
+    h=Math.min(vh-2*M,1600),wd=h*3/4;if(wd>vw-2*M){wd=vw-2*M;h=wd*4/3;}
+   var L=Math.min(Math.max(r.left-6,M),vw-wd-M),T=Math.min(Math.max(r.top-6,M),vh-h-M);
+   px.style.width=wd+'px';px.style.height=h+'px';px.style.left=L+'px';px.style.top=T+'px';
+   px.style.transformOrigin=(r.left-L+r.width/2)+'px '+(r.top-T+r.height/2)+'px';}
+  function open(w){warm(w);place(w);cur=w;px.classList.add('on');}
+  function close(){cur=null;px.classList.remove('on');}
+  [].forEach.call(ws,function(w){var c=w.closest('.mc')||w;
+   c.addEventListener('mouseenter',function(){warm(w);});
+   if(hov){w.addEventListener('mouseenter',function(){open(w);});w.addEventListener('mouseleave',close);}
+   w.addEventListener('click',function(e){e.stopPropagation();if(!hov){cur===w?close():open(w);}});
+   w.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();cur===w?close():open(w);}
+    else if(e.key==='Escape')close();});
+   w.addEventListener('blur',function(){if(!hov||!w.matches(':hover'))close();});});
+  // mouse: a small scroll keeps the viewer open while the pointer is still on the photo; touch: scrolling closes it
+  function moved(){if(!cur)return;if(hov&&cur.matches(':hover'))place(cur);else close();}
+  d.addEventListener('click',function(){if(!hov)close();});addEventListener('scroll',moved,{passive:true});addEventListener('resize',moved);
+ })();
  window.__center=function(s,el){if(!s||!el)return;var x=el.offsetLeft-(s.clientWidth-el.offsetWidth)/2;
   s.scrollTo({left:Math.max(0,x),behavior:window.__reduce?'auto':'smooth'});};
 })();
