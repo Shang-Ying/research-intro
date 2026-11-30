@@ -115,17 +115,21 @@ button{font:inherit;color:inherit;cursor:pointer}
  });
  var tb=th.children;
  function rel(i,c){var d=((i-c)%N+N)%N;return d>N/2?d-N:d;}   // signed distance on the ring
+ // loading order: the current slide's large image first; the neighbours' large images only after it
+ // has arrived (so they never compete with it on a slow connection); thumbnails (~5 KB) for the visible three
  function attach(i,big){var f=S[i],p=P[i];
   if(!f.dataset.lo){f.dataset.lo=1;f.querySelector('.lo').src=p.t;f.querySelector('.bg').style.backgroundImage='url("'+p.t+'")';}
   if(big&&!f.dataset.hi){f.dataset.hi=1;var hi=f.querySelector('.hi');hi.decoding='async';
-   hi.onload=function(){hi.classList.add('on');};hi.src=p.s;}}
+   hi.onload=function(){hi.classList.add('on');if(i===cur){attach((cur+1)%N,true);attach((cur-1+N)%N,true);}};
+   if(i===cur)hi.fetchPriority='high';hi.src=p.s;}
+  else if(big&&i===cur&&f.querySelector('.hi').complete){attach((cur+1)%N,true);attach((cur-1+N)%N,true);}}
  function place(first){
   for(var i=0;i<N;i++){var r=rel(i,cur),f=S[i],old=R[i];
    // slides that wrap around the back of the ring (or start far away) jump without animating
    f.classList.toggle('jump',first||old===null||Math.abs(r-old)>1.5);
    f.style.setProperty('--r',r);R[i]=r;
    f.classList.toggle('now',r===0);f.setAttribute('aria-hidden',r===0?'false':'true');
-   if(Math.abs(r)<=3)attach(i,Math.abs(r)<=2);}
+   if(Math.abs(r)<=1)attach(i,r===0);}
   if(first)void st.offsetWidth;
  }
  function go(i,first){

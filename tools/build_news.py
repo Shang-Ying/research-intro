@@ -115,11 +115,13 @@ def render_photos(photos, title, lead=False):
         stem, ext = p["s"].rsplit(".", 1)
         small = f"{stem}_s.webp"  # WebP thumbnail made by ensure_webp(); the large JPEG stays for 2x screens
         label = "檢視照片" + (f"：{p['c']}" if p["c"] else "")
+        # photos are folded by default, so they are only fetched when the "照片" toggle opens them:
+        # the page script copies data-srcset/data-src into srcset/src (and does all of them before printing)
         if p["w"] > 900:
-            img = (f'<img src="{small}" srcset="{small} 900w, {p["s"]} {p["w"]}w" '
+            img = (f'<img data-src="{small}" data-srcset="{small} 900w, {p["s"]} {p["w"]}w" '
                    f'sizes="(max-width:640px) 92vw, 600px" ')
         else:
-            img = f'<img src="{small}" '
+            img = f'<img data-src="{small}" '
         img += (f'width="{p["w"]}" height="{p["h"]}" loading="lazy" decoding="async" '
                 f'alt="{html.escape(p["a"], quote=True)}">')
         more = ""
