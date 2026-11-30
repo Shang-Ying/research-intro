@@ -248,6 +248,19 @@
 - ym: 2023-11
   cat: talk
   title: 演講：動態|自適應|地下|建模 <span class="at">@ BGS 英國地質調查所|雙邊|國合|計畫</span>
+  photos:
+  - s: 2023-11_bgs_1.jpg
+    w: 1479
+    h: 1109
+    c: 演講|現場
+  - s: 2023-11_bgs_2.jpg
+    w: 1800
+    h: 1350
+    c: 與 BGS|團隊|合影
+  - s: 2023-11_bgs_3.jpg
+    w: 1350
+    h: 1800
+    c: 野外|考察
 
 - ym: 2023-07
   cat: visit
