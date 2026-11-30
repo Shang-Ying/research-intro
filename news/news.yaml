@@ -244,6 +244,27 @@
   title: 參加|北海道大學|暑期|研修課程 Advanced Nuclear Waste Management 及實習
   body:
   - kv: [研修地點：, JAEA 幌延|地下研究中心、幌延|地圈|環境|研究所]
+  photos:
+  - s: 2023-07_hokudai_1.jpg
+    w: 1800
+    h: 1350
+    c: 幌延|研修|合影
+  - s: 2023-07_hokudai_2.jpg
+    w: 1800
+    h: 1350
+    c: 地下|坑道|水質|量測|實習
+  - s: 2023-07_hokudai_3.jpg
+    w: 1280
+    h: 960
+    c: 北海道大學|正門
+  - s: 2023-07_hokudai_4.jpg
+    w: 1800
+    h: 1350
+    c: 課程|分組|討論
+  - s: 2023-07_hokudai_5.jpg
+    w: 1800
+    h: 1350
+    c: 課堂|合影
 
 - ym: 2023-07
   cat: paper
