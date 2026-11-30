@@ -168,6 +168,43 @@
   - kv_t: [題目：, Uncertainty Quantification for Groundwater Level in Taichung Basin by Method of Distribution]
   - kv: [會議：, GSK2025]
   - kv: [地點：, 'Jeju, South Korea']
+  photos:
+  - s: 2025-10_gsk_1.jpg
+    w: 1512
+    h: 850
+    c: GSK2025|會場
+  - s: 2025-10_gsk_2.jpg
+    w: 1350
+    h: 1800
+    c: KIGAM Forum
+  - s: 2025-10_gsk_3.jpg
+    w: 1800
+    h: 1351
+    c: 與|韓國|學者|餐敘
+  - s: 2025-10_gsk_4.jpg
+    w: 1350
+    h: 1800
+    c: 濟州|瀑布
+  - s: 2025-10_gsk_5.jpg
+    w: 1350
+    h: 1800
+    c: 濟州|海鮮
+  - s: 2025-10_gsk_6.jpg
+    w: 1350
+    h: 1800
+    c: 溪谷|泛舟
+  - s: 2025-10_gsk_7.jpg
+    w: 1350
+    h: 1800
+    c: 濟州|散策
+  - s: 2025-10_gsk_8.jpg
+    w: 1800
+    h: 1350
+    c: 濟州|海岸
+  - s: 2025-10_gsk_9.jpg
+    w: 1800
+    h: 1350
+    c: 濟州|海灘
 
 - ym: 2025-06
   cat: service
