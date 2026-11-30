@@ -150,10 +150,7 @@
 
 - ym: 2024-09
   cat: visit
-  title: 參與|國科會 <a href="https://taiwansthub.stanford.edu/" target="_blank" rel="noopener">Taiwan Science and Technology Hub at Stanford</a> 交流|活動
-  body:
-  - ln: <a href="https://taiwansthub.stanford.edu/events/2024-annual-conference" target="_blank" rel="noopener">2024 Annual Conference</a>（9 月 10 日）<span class="at">@ Frances C. Arrillaga Alumni Center</span>
-  - ln: 主題：醫療 AI、半導體|與|前瞻能源 Medical AI, Semiconductor, and Prospective Energies
+  title: <a href="https://taiwansthub.stanford.edu/" target="_blank" rel="noopener">Taiwan Science and Technology Hub at Stanford</a> <a href="https://taiwansthub.stanford.edu/events/2024-annual-conference" target="_blank" rel="noopener">2024 Annual Conference</a>
   photos:
   - s: 2024-09_tsthub_1.jpg
     w: 1800
