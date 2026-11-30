@@ -319,32 +319,39 @@
   title: <a href="https://taiwansthub.stanford.edu/" target="_blank" rel="noopener">Taiwan Science and Technology Hub at Stanford</a> <a href="https://taiwansthub.stanford.edu/events/2024-annual-conference" target="_blank" rel="noopener">2024 Annual Conference</a>
   photos:
   - s: 2024-09_tsthub_1.jpg
-    w: 1800
-    h: 1199
+    w: 1620
+    h: 1079
+    full: 2024-09_tsthub_1_full.jpg
     c: 年會|團隊|合影
   - s: 2024-09_tsthub_2.jpg
-    w: 1800
+    w: 1560
     h: 1199
+    full: 2024-09_tsthub_2_full.jpg
     c: 年會|交流
   - s: 2024-09_tsthub_3.jpg
-    w: 1350
-    h: 1800
+    w: 1110
+    h: 1540
+    full: 2024-09_tsthub_3_full.jpg
     c: 年會|會場
   - s: 2024-09_tsthub_4.jpg
-    w: 1477
-    h: 1108
+    w: 1420
+    h: 1028
+    full: 2024-09_tsthub_4_full.jpg
     c: 臺灣|學人|聚會
   - s: 2024-09_tsthub_7.jpg
-    w: 1477
+    w: 1440
     h: 1108
+    full: 2024-09_tsthub_7_full.jpg
     c: 學人|聚餐
   - s: 2024-09_tsthub_5.jpg
-    w: 1800
+    w: 1660
     h: 1355
+    full: 2024-09_tsthub_5_full.jpg
     c: 結束|訪問|前的|歡送會
   - s: 2024-09_tsthub_6.jpg
-    w: 1350
-    h: 1800
+    w: 1170
+    h: 1550
+    full: 2024-09_tsthub_6_full.jpg
     c: Stanford Engineering Paul G. Allen Building
 
 - ym: 2024-07
@@ -474,11 +481,11 @@
   - s: 2023-07_hokudai_2.jpg
     w: 1800
     h: 1350
-    c: 地下|坑道|水質|量測|實習
+    c: URL 水質|量測|實習
   - s: 2023-07_hokudai_7.jpg
     w: 1800
     h: 1350
-    c: 地下|研究|坑道|豎井
+    c: URL 豎井
   - s: 2023-07_hokudai_8.jpg
     w: 1350
     h: 1800
