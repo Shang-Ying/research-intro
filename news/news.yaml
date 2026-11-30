@@ -237,7 +237,8 @@
   cat: conf
   title: 研討會|發表
   body:
-  - ln: AGU Fall Meeting 2023 <span class="at">@ San Francisco, California</span>
+  - ln: 'Real-Time Data Assimilation in Subsurface Flow Modeling: Utilizing Meshless Method with Ensemble Kalman Filter'
+  - ln: Poster Presentation (H33Q-2022), AGU Fall Meeting 2023 <span class="at">@ San Francisco, California</span>
   photos:
   - s: 2023-12_agu_1.jpg
     w: 1500
