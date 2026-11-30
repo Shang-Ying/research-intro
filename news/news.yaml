@@ -42,6 +42,42 @@
     w: 1800
     h: 1350
     c: 朝天宮|合影
+  - s: 2026-10_tartakovsky_2.jpg
+    w: 1800
+    h: 1350
+    c: 成大|演講
+  - s: 2026-10_tartakovsky_3.jpg
+    w: 1800
+    h: 1350
+    c: 學術|演講：台中|盆地|案例
+  - s: 2026-10_tartakovsky_4.jpg
+    w: 1206
+    h: 1679
+    c: 雲林|地層|下陷|監測井|參訪
+  - s: 2026-10_tartakovsky_5.jpg
+    w: 1800
+    h: 1350
+    c: 研究室|合影
+  - s: 2026-10_tartakovsky_6.jpg
+    w: 1800
+    h: 1350
+    c: 系館|交流
+  - s: 2026-10_tartakovsky_7.jpg
+    w: 1477
+    h: 1108
+    c: 與|研究室|學生|聚餐
+  - s: 2026-10_tartakovsky_8.jpg
+    w: 1350
+    h: 1800
+    c: 體驗|機車|代步
+  - s: 2026-10_tartakovsky_9.jpg
+    w: 1350
+    h: 1800
+    c: 布袋戲|展覽
+  - s: 2026-10_tartakovsky_10.jpg
+    w: 1350
+    h: 1800
+    c: 會後|合影
 
 - ym: 2026-09
   cat: talk
