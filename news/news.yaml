@@ -13,6 +13,14 @@
   - s: 2026-11_hydrogeo_field_1.jpg
     w: 1130
     h: 929
+  - s: 2026-11_hydrogeo_field_2.jpg
+    w: 1477
+    h: 1108
+    c: 地球物理|探測|儀器|操作
+  - s: 2026-11_hydrogeo_field_3.jpg
+    w: 1800
+    h: 1350
+    c: 參訪|合影
 
 - ym: 2026-10
   cat: talk
