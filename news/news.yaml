@@ -220,18 +220,34 @@
   - kv: [會議：, InterPore2025]
   - kv: [地點：, 'Albuquerque, USA']
   photos:
-  - s: 2025-05_interpore_2.jpg
-    w: 1477
-    h: 1108
+  - s: 2025-05_interpore_4.jpg
+    w: 1120
+    h: 630
+    c: 所屬|分組|議程|獲選 Highly Attended Session
+  - s: 2025-05_interpore_5.jpg
+    w: 1800
+    h: 1170
     c: 分組|議程|現場
   - s: 2025-05_interpore_1.jpg
     w: 1108
     h: 1477
     c: InterPore2025|會場
+  - s: 2025-05_interpore_6.jpg
+    w: 1800
+    h: 1170
+    c: 教堂|會場|議程
   - s: 2025-05_interpore_3.jpg
     w: 1107
     h: 1477
     c: Sandia Peak|纜車
+  - s: 2025-05_interpore_7.jpg
+    w: 1350
+    h: 1800
+    c: San Felipe de Neri|教堂
+  - s: 2025-05_interpore_8.jpg
+    w: 1800
+    h: 1350
+    c: Albuquerque Old Town
 
 - ym: 2025-04
   cat: talk
