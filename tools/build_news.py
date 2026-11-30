@@ -157,7 +157,8 @@ def render_item(it, gi, first, last):
     if it.get("link"):
         title += (f'<a class="pill" href="{it["link"]}" target="_blank" rel="noopener" '
                   f'aria-label="開啟連結（新分頁）">Link<span aria-hidden="true">↗</span></a>')
-    body = [f'<p class="meta"><span class="tag" style="--c:{col}"><i></i>{zh}<span class="te"> {en}'
+    body = [f'<p class="meta"><span class="tag" style="--c:{col}"><svg class="ci" aria-hidden="true" focusable="false">'
+            f'<use href="#ci-{cat}"/></svg>{zh}<span class="te"> {en}'
             f'</span></span><span class="new" hidden>NEW</span></p><h3 class="tt">{title}</h3>']
     n = 0
     for line in it.get("body") or []:
