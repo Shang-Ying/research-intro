@@ -42,6 +42,7 @@
   - s: 2026-10_ncku_hoe_talk_1.jpg
     w: 780
     h: 550
+    full: 2026-10_ncku_hoe_talk_1_full.jpg
 
 - ym: 2026-10
   cat: visit
@@ -55,13 +56,13 @@
     w: 1800
     h: 1350
     c: 成大|演講
-  - s: 2026-10_tartakovsky_3.jpg
-    w: 1800
-    h: 1350
+  - s: 2026-10_tartakovsky_7.jpg
+    w: 1477
+    h: 1108
     c: 台大|演講
-  - s: 2026-10_tartakovsky_4.jpg
-    w: 1206
-    h: 1679
+  - s: 2026-10_tartakovsky_10.jpg
+    w: 1350
+    h: 1800
     c: 野外|參訪
   - s: 2026-10_tartakovsky_5.jpg
     w: 1800
@@ -71,19 +72,19 @@
     w: 1800
     h: 1350
     c: 系館|交流
-  - s: 2026-10_tartakovsky_7.jpg
-    w: 1477
-    h: 1108
+  - s: 2026-10_tartakovsky_3.jpg
+    w: 1800
+    h: 1350
     c: 研究室|學生|聚餐
-  - s: 2026-10_tartakovsky_8.jpg
-    w: 1350
-    h: 1800
-    c: 體驗|機車|代步
   - s: 2026-10_tartakovsky_9.jpg
     w: 1350
     h: 1800
+    c: 體驗|機車|代步
+  - s: 2026-10_tartakovsky_4.jpg
+    w: 1206
+    h: 1679
     c: 布袋戲|展覽
-  - s: 2026-10_tartakovsky_10.jpg
+  - s: 2026-10_tartakovsky_8.jpg
     w: 1350
     h: 1800
     c: 會後|合影
@@ -223,7 +224,6 @@
   - s: 2025-05_interpore_4.jpg
     w: 1120
     h: 630
-    c: 所屬|分組|議程|獲選 Highly Attended Session
   - s: 2025-05_interpore_5.jpg
     w: 1800
     h: 1170

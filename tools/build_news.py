@@ -34,6 +34,7 @@ Data format (news/news.yaml): a list of items, newest first.
         w: 1130
         h: 929
         c: caption shown under the photo (may be empty)
+        full: 2026-11_x_1_full.jpg        # optional: what the viewer opens (e.g. uncropped original)
         a: alt text (defaults to the caption, or the title without tags)
 
 Text fields are inline HTML. A "|" marks a <wbr> (allowed line-break point)
@@ -88,7 +89,7 @@ def render_photos(photos, title):
         c = str(p.get("c", "") or "")
         a = p.get("a") or plain(c) or plain(title).strip()
         ps.append({"s": "img/" + p["s"], "c": plain(c), "a": a, "w": int(p["w"]), "h": int(p["h"]),
-                   "_c": c})
+                   "_c": c, "v": "img/" + (p.get("full") or p["s"])})
     key = Path(photos[0]["s"]).stem.replace("-", "")
     pid = "ph" + key
     # more than PH_MAX photos: show the first PH_MAX tiles (one large + a row below), the last with "+N";
@@ -96,7 +97,8 @@ def render_photos(photos, title):
     vis = ps[:PH_MAX]
     extra = len(ps) - len(vis)
     sar = sum(p["w"] / p["h"] for p in vis)
-    data = json.dumps([{k: p[k] for k in ("s", "c", "a", "w", "h")} for p in ps], ensure_ascii=False)
+    # the viewer opens "full" when given (e.g. the uncropped photo behind a cropped thumbnail)
+    data = json.dumps([{"s": p["v"], **{k: p[k] for k in ("c", "a", "w", "h")}} for p in ps], ensure_ascii=False)
     out = [f'<div class="phw"><button class="pht" type="button" aria-expanded="false" '
            f'aria-controls="{pid}">{PHOTO_ICON}<span>照片</span>{CHEVRON}</button>'
            f'<div class="phc" id="{pid}"><div class="phi">'
