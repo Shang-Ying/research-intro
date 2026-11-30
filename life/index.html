@@ -7,12 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 /* LIFE photo carousel. Photos and captions come from life/photos.yaml via tools/build_life.py.
+   Slides move as a strip: the next one slides in from the right while the current one slides out to the
+   left, and a little of the previous/next slide shows (dimmed) on both sides. The strip is endless: each
+   slide is placed by its distance from the current one, so wrapping from the last photo to the first
+   still moves one step to the left.
    Everything scales with the width (stage 3:2, thumbnails = 1/12 of the width), so Google Sites'
-   proportional embed shows the whole carousel on phones too. Loading: the 160 px thumbnail of a
-   slide is shown blurred at once, the 1600 px WebP fades in over it, and the next/previous slides
-   are fetched in the background. */
+   proportional embed shows the whole carousel on phones too.
+   Loading: a slide shows its 160 px thumbnail (blurred) at once and the 1600 px WebP fades in over it;
+   only the current slide and its neighbours load the large image. */
 :root{--ink:#1B2A41;--navy:#1F3A5F;--line:#DCE5EC;--tint:#F2F7FA;--faint:#9A948F;
- --sans:'Source Sans 3',-apple-system,'PingFang TC','Microsoft JhengHei',Arial,sans-serif;--n:12;--gap:.55%}
+ --sans:'Source Sans 3',-apple-system,'PingFang TC','Microsoft JhengHei',Arial,sans-serif;--n:12;--gap:.55%;
+ --sw:84%;     /* slide width (of the stage); the rest is the peek of the neighbours */
+ --sg:1.6%;    /* gap between slides, as a share of the slide width */
+ --move:.8s}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;background:var(--tint)}
 /* inside the Google Sites embed the frame height is set to the carousel's own ratio; on phones a few
@@ -22,39 +29,44 @@ body{font:400 16px/1.5 var(--sans);color:var(--ink);-webkit-font-smoothing:antia
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .lf{max-width:1120px;margin:0 auto}
-/* stage */
-.st{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:10px;background:var(--ink);
- box-shadow:0 0 0 1px #E1E8EE,0 1px 2px rgba(31,58,95,.04);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.st .bg{position:absolute;inset:-6%;background:center/cover no-repeat;filter:blur(22px) saturate(1.1);opacity:.42;transition:background-image .4s}
-.st figure{position:absolute;inset:0;margin:0}
-.st .lo,.st .hi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.st .lo{filter:blur(10px);transform:scale(1.02)}
-.st .hi{opacity:0;transition:opacity .45s ease}
-.st .hi.on{opacity:1}
-.st figure.out{transition:opacity .45s ease;opacity:0}
-/* caption + counter on a soft gradient */
+/* stage + sliding strip */
+.st{position:relative;aspect-ratio:3/2;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sl{position:absolute;top:0;bottom:0;left:calc((100% - var(--sw)) / 2);width:var(--sw);margin:0;overflow:hidden;border-radius:8px;
+ background:var(--ink);transform:translateX(calc(var(--r,0) * (100% + var(--sg))));opacity:.45;
+ transition:transform var(--move) ease,opacity var(--move) ease}
+.sl.now{opacity:1}
+.sl.jump{transition:none}
+.sl .bg{position:absolute;inset:-8%;background:center/cover no-repeat;filter:blur(20px) saturate(1.1);opacity:.42}
+.sl .lo,.sl .hi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sl .lo{filter:blur(10px);transform:scale(1.02)}
+.sl .hi{opacity:0;transition:opacity .45s ease}
+.sl .hi.on{opacity:1}
+/* caption + counter on a soft gradient, shown on the current slide only */
 .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;gap:16px;
- padding:clamp(28px,6%,64px) clamp(14px,2.6%,28px) clamp(10px,2%,20px);
- background:linear-gradient(to top,rgba(15,24,38,.72),rgba(15,24,38,.38) 55%,rgba(15,24,38,0));color:#fff;pointer-events:none}
+ padding:clamp(28px,6%,64px) clamp(14px,2.6%,28px) clamp(10px,2.2%,22px);
+ background:linear-gradient(to top,rgba(15,24,38,.72),rgba(15,24,38,.38) 55%,rgba(15,24,38,0));color:#fff;pointer-events:none;
+ opacity:0;transition:opacity .4s ease}
+.sl.now .cap{opacity:1;transition-delay:calc(var(--move) * .5)}
 .cap p{margin:0;flex:1;min-width:0;font:600 clamp(12px,1.7vw,18px)/1.35 var(--sans);letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .cnt{font:600 clamp(10.5px,1.2vw,13px)/1 var(--sans);letter-spacing:.12em;font-variant-numeric:tabular-nums;opacity:.85;white-space:nowrap}
-.cnt b{font-weight:600;opacity:1}
-/* thin autoplay progress line */
-.pg{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.18)}
+.cnt b{font-weight:600}
+/* thin autoplay progress line along the bottom of the current slide */
+.pg{position:absolute;left:calc((100% - var(--sw)) / 2);width:var(--sw);bottom:0;height:2px;background:rgba(255,255,255,.18);
+ border-radius:0 0 8px 8px;overflow:hidden;pointer-events:none}
 .pg i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
 .pg i.run{animation:pg var(--dur,6s) linear forwards}
 .paused .pg i{animation-play-state:paused}
 @keyframes pg{to{transform:scaleX(1)}}
-/* arrows + play/pause */
-.nv{position:absolute;top:50%;width:clamp(30px,3.8vw,42px);height:clamp(30px,3.8vw,42px);margin-top:calc(clamp(30px,3.8vw,42px) / -2);
- display:grid;place-items:center;border:0;border-radius:6px;background:rgba(255,255,255,.88);color:var(--navy);
- box-shadow:0 1px 3px rgba(15,24,38,.18);opacity:.0;transition:opacity .2s,background .2s}
-.nv.pv{left:clamp(8px,1.6%,18px)}.nv.nx{right:clamp(8px,1.6%,18px)}
-.st:hover .nv,.st:focus-within .nv,.touch .nv{opacity:1}
+/* arrows (over the peeks) + play/pause */
+.nv{position:absolute;top:50%;z-index:2;width:clamp(30px,3.8vw,42px);height:clamp(30px,3.8vw,42px);margin-top:calc(clamp(30px,3.8vw,42px) / -2);
+ display:grid;place-items:center;border:0;border-radius:6px;background:rgba(255,255,255,.9);color:var(--navy);
+ box-shadow:0 1px 3px rgba(15,24,38,.18);transition:background .2s,opacity .2s}
+.nv.pv{left:clamp(6px,1.4%,16px)}.nv.nx{right:clamp(6px,1.4%,16px)}
 .nv:hover{background:#fff}
 .nv svg,.pp svg{width:45%;height:45%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.pp{position:absolute;top:clamp(8px,1.6%,18px);right:clamp(8px,1.6%,18px);width:clamp(26px,3vw,34px);height:clamp(26px,3vw,34px);
- display:grid;place-items:center;border:0;border-radius:6px;background:rgba(15,24,38,.38);color:#fff;opacity:0;transition:opacity .2s,background .2s}
+.pp{position:absolute;z-index:2;top:clamp(8px,1.6%,18px);right:calc((100% - var(--sw)) / 2 + clamp(8px,1.4%,16px));
+ width:clamp(26px,3vw,34px);height:clamp(26px,3vw,34px);display:grid;place-items:center;border:0;border-radius:6px;
+ background:rgba(15,24,38,.38);color:#fff;opacity:0;transition:opacity .2s,background .2s}
 .st:hover .pp,.st:focus-within .pp,.touch .pp{opacity:1}
 .pp:hover{background:rgba(15,24,38,.6)}
 .pp .i-play{display:none}.paused .pp .i-play{display:block}.paused .pp .i-pause{display:none}
@@ -67,13 +79,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .th button img{display:block;width:100%;height:100%;object-fit:cover}
 .th button:hover{opacity:.9}
 .th button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--tint),0 0 0 3.5px var(--navy)}
-@media (prefers-reduced-motion:reduce){.st .hi,.st figure.out,.st .bg{transition:none}.pg{display:none}}
+@media (prefers-reduced-motion:reduce){.sl,.sl .hi,.cap{transition:none}.pg{display:none}}
 </style></head>
 <body>
 <main class="lf" aria-roledescription="carousel" aria-label="Recent snaps">
  <div class="st" id="st" tabindex="0">
-  <div class="bg" aria-hidden="true"></div>
-  <div class="cap"><p id="cap" aria-live="polite"></p><span class="cnt" id="cnt"></span></div>
   <div class="pg" aria-hidden="true"><i id="bar"></i></div>
   <button class="nv pv" type="button" aria-label="上一張"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button class="nv nx" type="button" aria-label="下一張"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -86,36 +96,48 @@ button{font:inherit;color:inherit;cursor:pointer}
 (function(){
  try{if(window.self!==window.top)document.documentElement.classList.add('framed');}catch(e){document.documentElement.classList.add('framed');}
  var P=JSON.parse(document.getElementById('photos').textContent),N=P.length;if(!N)return;
- var st=document.getElementById('st'),th=document.getElementById('th'),cap=document.getElementById('cap'),
-     cnt=document.getElementById('cnt'),bar=document.getElementById('bar'),bg=st.querySelector('.bg');
- var cur=-1,DUR=6000,timer=null,hold=0,user=false,cache={};
+ var st=document.getElementById('st'),th=document.getElementById('th'),bar=document.getElementById('bar');
+ var cur=0,DUR=6000,timer=null,hold=0,S=[],R=[];
  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(matchMedia('(hover:none)').matches)document.documentElement.classList.add('touch');
  function pad(n){return(n<10?'0':'')+n}
- function load(i){i=(i+N)%N;if(!cache[i]){var im=new Image();im.decoding='async';im.src=P[i].s;cache[i]=im;}return cache[i];}
- // thumbnails (lazy: only the ones scrolled into view are fetched)
- P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+ // slides (images are attached only when a slide comes near the current one)
+ P.forEach(function(p,i){
+  var f=document.createElement('figure');f.className='sl';f.setAttribute('aria-roledescription','slide');
+  f.setAttribute('aria-label',(i+1)+' / '+N);
+  f.innerHTML='<div class="bg"></div><img class="lo" alt=""><img class="hi" alt="'+esc(p.c)+'">'+
+   '<figcaption class="cap"><p>'+esc(p.c)+'</p><span class="cnt"><b>'+pad(i+1)+'</b> / '+pad(N)+'</span></figcaption>';
+  st.insertBefore(f,st.firstChild);S.push(f);R.push(null);
+  var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
   b.setAttribute('aria-label',(i+1)+'. '+p.c);b.innerHTML='<img src="'+p.t+'" alt="" loading="lazy" decoding="async" width="160" height="160">';
-  b.addEventListener('click',function(){user=true;go(i);});th.appendChild(b);});
+  b.addEventListener('click',function(){go(i);});th.appendChild(b);
+ });
  var tb=th.children;
- function go(i){
-  i=(i+N)%N;if(i===cur)return;var p=P[i];
-  var f=document.createElement('figure');
-  f.innerHTML='<img class="lo" src="'+p.t+'" alt=""><img class="hi" alt="'+p.c.replace(/"/g,'&quot;')+'">';
-  var hi=f.lastChild,old=st.querySelector('figure:not(.out)');
-  st.insertBefore(f,st.querySelector('.cap'));
-  var src=load(i);
-  function show(){hi.src=p.s;requestAnimationFrame(function(){hi.classList.add('on');});
-   load(i+1);load(i-1);start();}
-  if(src.complete&&src.naturalWidth)show();else{src.addEventListener('load',show,{once:true});src.addEventListener('error',show,{once:true});stop();}
-  if(old){old.classList.add('out');setTimeout(function(){old.remove();},500);}
-  bg.style.backgroundImage='url("'+p.t+'")';
-  cap.textContent=p.c;cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(N);
-  if(cur>=0)tb[cur].setAttribute('aria-current','false');
-  tb[i].setAttribute('aria-current','true');
-  // keep the active thumbnail in view without scrolling the parent page
-  var t=tb[i],x=t.offsetLeft-(th.clientWidth-t.offsetWidth)/2;th.scrollTo({left:x,behavior:cur<0||reduce?'auto':'smooth'});
-  cur=i;
+ function rel(i,c){var d=((i-c)%N+N)%N;return d>N/2?d-N:d;}   // signed distance on the ring
+ function attach(i,big){var f=S[i],p=P[i];
+  if(!f.dataset.lo){f.dataset.lo=1;f.querySelector('.lo').src=p.t;f.querySelector('.bg').style.backgroundImage='url("'+p.t+'")';}
+  if(big&&!f.dataset.hi){f.dataset.hi=1;var hi=f.querySelector('.hi');hi.decoding='async';
+   hi.onload=function(){hi.classList.add('on');};hi.src=p.s;}}
+ function place(first){
+  for(var i=0;i<N;i++){var r=rel(i,cur),f=S[i],old=R[i];
+   // slides that wrap around the back of the ring (or start far away) jump without animating
+   f.classList.toggle('jump',first||old===null||Math.abs(r-old)>1.5);
+   f.style.setProperty('--r',r);R[i]=r;
+   f.classList.toggle('now',r===0);f.setAttribute('aria-hidden',r===0?'false':'true');
+   if(Math.abs(r)<=3)attach(i,Math.abs(r)<=2);}
+  if(first)void st.offsetWidth;
+ }
+ function go(i,first){
+  i=((i%N)+N)%N;if(i===cur&&!first)return;
+  var d=first?0:rel(i,cur);
+  if(Math.abs(d)>1){ // far jump (thumbnail click): bring the target in from the side it lies on
+   var f=S[i],s=d>0?1:-1;f.classList.add('jump');f.style.setProperty('--r',s);R[i]=s;void f.offsetWidth;}
+  cur=i;place(first);
+  if(first)requestAnimationFrame(function(){S.forEach(function(f){f.classList.remove('jump');});});
+  [].forEach.call(tb,function(t,k){t.setAttribute('aria-current',k===cur?'true':'false');});
+  var t=tb[cur],x=t.offsetLeft-(th.clientWidth-t.offsetWidth)/2;th.scrollTo({left:x,behavior:first||reduce?'auto':'smooth'});
+  start();
  }
  // autoplay with a progress line; pauses on hover/focus, when the tab or the frame is hidden, or by the button
  function paused(){return hold>0||st.classList.contains('paused')||document.hidden||reduce;}
@@ -125,19 +147,19 @@ button{font:inherit;color:inherit;cursor:pointer}
  st.querySelector('.pv').addEventListener('click',function(e){e.stopPropagation();go(cur-1);});
  st.querySelector('.nx').addEventListener('click',function(e){e.stopPropagation();go(cur+1);});
  st.querySelector('.pp').addEventListener('click',function(e){e.stopPropagation();st.classList.toggle('paused');paused()?stop():start();});
+ // clicking a dimmed neighbour moves to it
+ st.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.sl');if(f&&!f.classList.contains('now'))go(S.indexOf(f));});
  st.addEventListener('mouseenter',function(){hold++;stop();});
  st.addEventListener('mouseleave',function(){hold=Math.max(0,hold-1);start();});
  st.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault();}else if(e.key==='ArrowRight'){go(cur+1);e.preventDefault();}});
  document.addEventListener('visibilitychange',function(){paused()?stop():start();});
- // swipe
  var sx=null,sy=0;
  st.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY;});
  st.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));});
- // only autoplay while the carousel is on screen
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(en){
   if(en.isIntersecting){hold=Math.max(0,hold-100);start();}else{hold+=100;stop();}});}).observe(st);}
- go(0);
+ go(0,true);
 })();
 </script>
 </body></html>
