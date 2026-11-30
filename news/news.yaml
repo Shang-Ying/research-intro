@@ -238,7 +238,7 @@
   title: 研討會|發表
   body:
   - ln: 'Real-Time Data Assimilation in Subsurface Flow Modeling: Utilizing Meshless Method with Ensemble Kalman Filter'
-  - ln: Poster Presentation (H33Q-2022), AGU Fall Meeting 2023 <span class="at">@ San Francisco, California</span>
+  - ln: AGU Fall Meeting 2023 <span class="at">@ San Francisco, California</span>
   photos:
   - s: 2023-12_agu_1.jpg
     w: 1500
@@ -298,3 +298,10 @@
   - kv_t: [題目：, Data assimilation for real-time subsurface flow modeling with dynamically adaptive meshless node adjustments]
   - kv: [期刊：, 'Engineering with Computers <span class="rk">(#4/136 = 2.9%, Q1, Engineering, Mechanical)</span>']
   - ln: 以|廣義有限差分法|搭配|系集卡門濾波器，建構|即時|資料同化|模式
+
+- ym: 2023-05
+  cat: conf
+  title: 研討會|發表
+  body:
+  - ln: Adaptive node adjustment for real-time subsurface flow modeling
+  - ln: InterPore2023 <span class="at">@ Edinburgh, UK</span>
