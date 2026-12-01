@@ -91,7 +91,7 @@ def render_photos(photos, title, lead=False):
         c = str(p.get("c", "") or "")
         a = p.get("a") or plain(c) or plain(title).strip()
         ps.append({"s": "img/" + p["s"], "c": plain(c), "a": a, "w": int(p["w"]), "h": int(p["h"]),
-                   "_c": c, "v": "img/" + (p.get("full") or p["s"])})
+                   "_c": c, "v": "img/" + large(p.get("full") or p["s"])})
     key = Path(photos[0]["s"]).stem.replace("-", "")
     pid = "ph" + key
     # more than PH_MAX photos: show the first PH_MAX tiles (one large + a row below), the last with "+N";
@@ -113,12 +113,12 @@ def render_photos(photos, title, lead=False):
     for i, p in enumerate(vis):
         ar = p["w"] / p["h"]
         stem, ext = p["s"].rsplit(".", 1)
-        small = f"{stem}_s.webp"  # WebP thumbnail made by ensure_webp(); the large JPEG stays for 2x screens
+        small = f"{stem}_s.webp"  # WebP thumbnail made by ensure_webp(); the full-size WebP is for 2x screens
         label = "檢視照片" + (f"：{p['c']}" if p["c"] else "")
         # photos are folded by default, so they are only fetched when the "照片" toggle opens them:
         # the page script copies data-srcset/data-src into srcset/src (and does all of them before printing)
         if p["w"] > 900:
-            img = (f'<img data-src="{small}" data-srcset="{small} 900w, {p["s"]} {p["w"]}w" '
+            img = (f'<img data-src="{small}" data-srcset="{small} 900w, {large(p["s"])} {p["w"]}w" '
                    f'sizes="(max-width:640px) 92vw, 600px" ')
         else:
             img = f'<img data-src="{small}" '
@@ -260,20 +260,31 @@ IMG = ROOT / "news" / "img"
 WEBP_Q = 80
 
 
-def ensure_webp(items, check):
-    """Make <name>_s.webp (thumbnail, <= 900 px wide) for every photo, from the full-size JPEG.
+def large(name):
+    """The full-size WebP served in place of the source JPEG/PNG (made by ensure_webp)."""
+    return re.sub(r"\.\w+$", "_l.webp", name)
 
-    Returns the thumbnails that are missing or older than their source."""
+
+def ensure_webp(items, check):
+    """Make, from the full-size JPEG of every photo: <name>_s.webp (thumbnail, <= 900 px wide) and
+    <name>_l.webp (same size as the JPEG, for 2x screens and the viewer; the JPEG itself is never served).
+
+    Returns the files that are missing or older than their source."""
     todo = []
     for it in items:
         for i, p in enumerate(it.get("photos") or []):
             src = IMG / p["s"]
-            outs = [(IMG / f"{src.stem}_s.webp", "s")]
+            outs = [(IMG / f"{src.stem}_s.webp", "s"), (IMG / large(p["s"]), "l")]
             if i == 0:  # square preview on the folded "照片" toggle
                 outs.append((IMG / f"{src.stem}_t.webp", "t"))
             for out, kind in outs:
                 if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
                     todo.append((src, out, kind))
+            if p.get("full"):  # the uncropped picture the viewer opens
+                src = IMG / p["full"]
+                out = IMG / large(p["full"])
+                if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+                    todo.append((src, out, "l"))
     if check or not todo:
         return [o.relative_to(ROOT).as_posix() for _, o, _ in todo]
     from PIL import Image, ImageOps
@@ -283,6 +294,11 @@ def ensure_webp(items, check):
             if kind == "t":
                 im = ImageOps.fit(im, (66, 66), Image.LANCZOS)  # 22 px at 3x
                 im.save(out, "WEBP", quality=72, method=6)
+            elif kind == "l":
+                for q in (82, 74, 66):  # step down if the WebP would not be smaller than the source
+                    im.save(out, "WEBP", quality=q, method=6)
+                    if out.stat().st_size < src.stat().st_size * .9:
+                        break
             else:
                 if im.width > 900:
                     im = im.resize((900, round(im.height * 900 / im.width)), Image.LANCZOS)

@@ -51,7 +51,7 @@ python3 tools/build_news.py --check  # 檢查以上三者是否都和 yaml／頁
   python3 tools/prep_photo.py <原始照片> 2026-12_主題_1 --caption "說明"
   ```
   - 這個指令會轉正方向、去除 EXIF 和 GPS 等資料、縮成 1800 px 大圖，並印出可以直接貼進 yaml 的內容。
-  - 頁面上顯示的 900 px WebP 縮圖（`_s.webp`）和「照片」按鈕上的小方圖（`_t.webp`）由 `build_news.py` 自動產生，不用手動做。
+  - 頁面上顯示的 900 px WebP 縮圖（`_s.webp`）、高解析度螢幕和放大檢視用的原尺寸 WebP（`_l.webp`），以及「照片」按鈕上的小方圖（`_t.webp`），都由 `build_news.py` 自動產生，不用手動做。原始 JPEG 只當來源保留，頁面不會直接載入。
   - 檔名格式：`YYYY-MM_主題_序號`。
 - 頁面上方的 CSS、篩選按鈕、JS 都直接寫在 `news/index.html` 裡，要改就直接改那個檔；產生腳本只會覆寫 `<main>` 時間軸和年份跳轉列。
 
