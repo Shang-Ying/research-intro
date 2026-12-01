@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offse
 .ph{flex:none;overflow:hidden;border-radius:var(--r-photo);background:#dfe5ec url("data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABQBgCdASoUABYAPrVQn0ynJKKiKAqo4BaJQBUk3VsALYDcAqeY6DFRqOItQOkiciccbCMYJa/hE5SZAAD+3U2SIkOyubmoul4z/pB+oqPy8rFx8LL7jVCGbcezj/PLVTFyv9kTo7BuS9z8yzzHE5mDLlpSyU9C+fEggQBZ27xsd690kZmaiho1nitYSPkez+fP3Gq1Xpbvsm7DSrFVWZNqb7yAmAcK7OJwbg2IqaxX6EHl8sCwahIbt24m5AJ+e+4oeO1qJUz1Hhi7APfaRh4oqWKRIcpSZD9hWgoEkndEYIlSdQxnIkLyzdJAbPG+JCAH/5Fqfn18qx3FsAA=") 55% 30%/cover no-repeat;box-shadow:0 0 0 1px rgba(27,42,65,.06),0 10px 24px rgba(31,58,95,.10)}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;display:block}
 .dl{flex:none;display:block}
-.fade{animation:fade .9s ease-out both}
+.fade{animation:fade .6s ease-out both}
 html.fx #cv .sq:not(.fade),html.fx #m :is(.mh .ph,.mh .info,.mhead>.aff,.mlab,.ct,.ml a,.nw h3,.nw li,.mres .sec,.mres .ri,.mg li):not(.fade){opacity:0}
 @media print{html.fx .sq,html.fx #m *{opacity:1!important;animation:none!important}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -239,9 +239,9 @@ button{cursor:pointer}
 <button class="mtop" id="mtop" type="button" aria-label="回到頂端" tabindex="-1"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <div class="mfade" id="mfade" aria-hidden="true"></div>
 <script>
-/* entrance sequencer: strict visual order (top, then left within a row), one level only, 80 ms steps,
-   initial screen capped at ~0.8 s; items below the fold fade in as they enter, staggered by position */
-window.__seq=function(els,step,cap){step=step||80;cap=cap||800;var vh=innerHeight,vis=[],rest=[];
+/* entrance sequencer: strict visual order (top, then left within a row), one level only, 50 ms steps,
+   initial screen capped at ~0.45 s; items below the fold fade in as they enter, staggered by position */
+window.__seq=function(els,step,cap){step=step||50;cap=cap||450;var vh=innerHeight,vis=[],rest=[];
  els.forEach(function(e){var r=e.getBoundingClientRect();if(!r.width&&!r.height)return;(r.top<vh&&r.bottom>0?vis:rest).push(e);});
  function ord(a){return a.map(function(e){return [e,e.getBoundingClientRect()];}).sort(function(x,y){
    return Math.abs(x[1].top-y[1].top)>24?x[1].top-y[1].top:x[1].left-y[1].left;}).map(function(x){return x[0];});}

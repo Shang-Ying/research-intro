@@ -106,7 +106,7 @@ button{font:inherit;color:inherit}
 .fadebot.off{opacity:0}
 /* entrance animation, identical to HOME */
 .fx :is(.phead .idc,main.sheet,.phead .eyebrow,.phead .ttl,.phead .rule,.phead .lede,.phead .acts,.phead .wrap0,.phead .stats,.bar,main .yh,main .it,main .cs,main .ms>.sh,main .mc){opacity:0}
-.fade{animation:fade .9s ease-out both}
+.fade{animation:fade .6s ease-out both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media print{.fx :is(.phead .idc,main.sheet,.phead .eyebrow,.phead .ttl,.phead .rule,.phead .lede,.phead .acts,.phead .wrap0,.phead .stats,.bar,main .yh,main .it,main .cs,main .ms>.sh,main .mc){opacity:1!important;animation:none!important}}
 .reveal{animation:rv .6s var(--ease) both;animation-delay:calc(var(--i,0) * 60ms)}
@@ -320,9 +320,9 @@ a.pill:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 <button class="totop" id="totop" type="button" aria-label="回到頂端" tabindex="-1"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
 <div class="fadebot" id="fadebot" aria-hidden="true"></div>
 <script>
-/* entrance sequencer: strict visual order (top, then left within a row), one level only, 80 ms steps,
-   initial screen capped at ~0.8 s; items below the fold fade in as they enter, staggered by position */
-window.__seq=function(els,step,cap){step=step||80;cap=cap||800;var vh=innerHeight,vis=[],rest=[];
+/* entrance sequencer: strict visual order (top, then left within a row), one level only, 50 ms steps,
+   initial screen capped at ~0.45 s; items below the fold fade in as they enter, staggered by position */
+window.__seq=function(els,step,cap){step=step||50;cap=cap||450;var vh=innerHeight,vis=[],rest=[];
  els.forEach(function(e){var r=e.getBoundingClientRect();if(!r.width&&!r.height)return;(r.top<vh&&r.bottom>0?vis:rest).push(e);});
  function ord(a){return a.map(function(e){return [e,e.getBoundingClientRect()];}).sort(function(x,y){
    return Math.abs(x[1].top-y[1].top)>24?x[1].top-y[1].top:x[1].left-y[1].left;}).map(function(x){return x[0];});}
