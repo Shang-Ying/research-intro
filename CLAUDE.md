@@ -20,7 +20,7 @@
 
 LIFE 頁的照片輪播在 `life/`（資料檔 `life/photos.yaml`，見下方〈LIFE 照片〉）；頁面上方的社群圖示是 Google Sites 原生內容。HOME、CV 的學術連結按鈕用各網站官方 logo，檔案在 `home/img/lk/`（CV 也引用這裡）。
 
-公開網址：`https://shang-ying.github.io/subsurface-simulation-intro/<資料夾>/`
+公開網址：`https://shang-ying.github.io/research-intro/<資料夾>/`
 
 ## 發布規則（重要）
 
